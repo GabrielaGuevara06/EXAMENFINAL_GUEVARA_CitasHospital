@@ -1,0 +1,13 @@
+package service;
+
+import dto.CitaRequest;
+import dto.CitaResponse;
+import java.util.List;
+
+public interface CitaService {
+  CitaResponse crear(CitaRequest req);
+  List<CitaResponse> listar();
+  CitaResponse obtener(Long id);
+  CitaResponse actualizar(Long id, CitaRequest req);
+  void eliminar(Long id);
+}

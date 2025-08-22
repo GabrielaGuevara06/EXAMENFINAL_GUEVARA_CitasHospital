@@ -1,0 +1,5 @@
+package com.hospital.citashospital.model;
+
+public enum EstadoCita {
+  PROGRAMADA, ATENDIDA, CANCELADA
+}

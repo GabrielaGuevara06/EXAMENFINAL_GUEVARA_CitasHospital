@@ -1,0 +1,11 @@
+package service;
+import model.Paciente;
+import java.util.List;
+
+public interface PacienteService {
+  Paciente crear(Paciente p);
+  List<Paciente> listar();
+  Paciente obtener(Long id);
+  Paciente actualizar(Long id, Paciente p);
+  void eliminar(Long id);
+}

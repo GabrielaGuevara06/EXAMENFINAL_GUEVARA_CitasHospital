@@ -1,0 +1,55 @@
+package service;
+
+import model.Doctor;
+import repository.DoctorRepository;
+import exception.ResourceNotFoundException;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class DoctorService {
+
+    @Autowired
+    private DoctorRepository doctorRepository;
+
+    // Obtener todos los doctores
+    public List<Doctor> obtenerTodos() {
+        return doctorRepository.findAll();
+    }
+
+    // Obtener un doctor por ID
+    public Optional<Doctor> obtenerPorId(Long id) {
+        return doctorRepository.findById(id);
+    }
+
+    // Guardar un nuevo doctor
+    public Doctor guardar(Doctor doctor) {
+        return doctorRepository.save(doctor);
+    }
+
+    // Actualizar un doctor existente
+    public Doctor actualizar(Long id, Doctor detalles) {
+        Doctor doctor = doctorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Doctor no encontrado con id: " + id));
+
+        doctor.setNombre(detalles.getNombre());
+        doctor.setEspecialidad(detalles.getEspecialidad());
+        doctor.setTelefono(detalles.getTelefono());
+        doctor.setCorreo(detalles.getCorreo());
+        doctor.setActivo(detalles.getActivo());
+
+        return doctorRepository.save(doctor);
+    }
+
+    // Eliminar un doctor por ID
+    public void eliminar(Long id) {
+        Doctor doctor = doctorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Doctor no encontrado con id: " + id));
+
+        doctorRepository.delete(doctor);
+    }
+}
